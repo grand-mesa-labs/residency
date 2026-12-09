@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#133D4B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Residency">
+<meta name="robots" content="noindex,nofollow">
+<meta name="author" content="Nathan Sheehy-Hieb, RN, Program Director">
+<title>Nurse Residency</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;background:#133D4B;color:#fff;font:17px/1.45 Calibri,"Segoe UI",-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;display:flex;flex-direction:column}
+.wrap{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:calc(24px + env(safe-area-inset-top)) 24px 24px;max-width:460px;width:100%;margin:0 auto}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#9ECB3C}
+h1{margin:0;font-size:30px;line-height:1.15}
+.rule{width:44px;height:4px;background:#9ECB3C;border-radius:2px}
+p{margin:0;color:#C3DCE2}
+label{font-weight:700}
+input{width:100%;min-height:54px;font:inherit;font-size:19px;padding:12px 14px;border-radius:12px;border:2px solid #5E8C97;background:#fff;color:#1C2B33}
+input:focus{outline:3px solid #25C0DE;outline-offset:2px}
+button{min-height:54px;border-radius:12px;border:0;font:inherit;font-weight:700;background:#9ECB3C;color:#133D4B;cursor:pointer;width:100%}
+button.ghost{background:transparent;color:#fff;border:1.5px solid #7FA8B1}
+button:disabled{opacity:.6}
+.err{color:#FFB4AB;min-height:24px;font-weight:700}
+.bar{height:8px;background:rgba(255,255,255,.15);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#9ECB3C;transition:width .2s}
+.small{font-size:14px}
+.mesa{height:120px;flex:none}
+.mesa svg{display:block;width:100%;height:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="kicker">Delta Health · Nurse Residency</span>
+  <h1>Your residency year</h1>
+  <div class="rule"></div>
+  <p>Weekly goals, check-offs, journal, quick refs and the seminar calendar.</p>
+  <form id="f" autocomplete="off" hidden>
+    <label for="pc">Passcode</label>
+    <input id="pc" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" required>
+    <div class="err" id="err" role="alert"></div>
+    <button id="go" type="submit">Unlock</button>
+    <p class="small" style="margin-top:12px">Unlocks on this phone only. Ask your program lead for the passcode. Tip: after unlocking, tap Share, then Add to Home Screen.</p>
+  </form>
+  <div id="open" hidden>
+    <button id="enter" type="button">Open</button>
+    <div style="height:10px"></div>
+    <button id="all" class="ghost" type="button" hidden>Save everything for offline</button>
+    <div style="height:10px"></div>
+    <button id="lock" class="ghost" type="button">Lock this phone</button>
+  </div>
+  <div id="prog" hidden><p class="small" id="pt">Saving for offline…</p><div class="bar"><i id="pb"></i></div></div>
+</div>
+<div class="mesa" aria-hidden="true"><svg class="mesa" viewBox="0 0 1200 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0.0,200.0 L0.0,120.0 L216.0,100.0 L324.0,80.0 L372.0,10.0 L564.0,6.0 L792.0,8.0 L840.0,32.0 L936.0,44.0 L1080.0,52.0 L1200.0,60.0 L1200.0,200.0 Z" fill="#C3DCE2"/><path d="M0.0,200.0 L0.0,116.0 L168.0,100.0 L360.0,60.0 L432.0,34.0 L768.0,34.0 L840.0,54.0 L1008.0,66.0 L1200.0,76.0 L1200.0,200.0 Z" fill="#9DBFC8"/><path d="M0.0,200.0 L0.0,124.0 L192.0,110.0 L396.0,72.0 L456.0,50.0 L744.0,50.0 L816.0,68.0 L984.0,84.0 L1200.0,92.0 L1200.0,200.0 Z" fill="#5E8C97"/><path d="M0.0,200.0 L0.0,132.0 L300.0,120.0 L600.0,116.0 L900.0,120.0 L1200.0,124.0 L1200.0,200.0 Z" fill="#7FA8B1"/><path d="M0.0,200.0 L0.0,144.0 L240.0,134.0 L540.0,132.0 L840.0,136.0 L1200.0,132.0 L1200.0,200.0 Z" fill="#8DB83A"/><path d="M0.0,200.0 L0.0,156.0 L360.0,152.0 L720.0,154.0 L1200.0,150.0 L1200.0,200.0 Z" fill="#133D4B"/></svg></div>
+<p class="small" style="text-align:center;padding:0 0 calc(12px + env(safe-area-inset-bottom))">Prepared by Nathan Sheehy-Hieb, RN, Program Director</p>
+<script>
+(async function () {
+  const $ = id => document.getElementById(id);
+  const q = new URLSearchParams(location.search);
+  const next = q.get('next') || '';
+  const meta = await fetch('meta.json', { cache: 'no-store' }).then(r => r.json()).catch(() => caches.match('meta.json').then(r => r && r.json()));
+  const db = () => new Promise((ok, no) => { const r = indexedDB.open('lock' + new URL('./', location).pathname, 1); r.onupgradeneeded = () => r.result.createObjectStore('k'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+  const kv = async (mode, fn) => { const d = await db(); return new Promise((ok, no) => { const t = d.transaction('k', mode); const r = fn(t.objectStore('k')); t.oncomplete = () => ok(r && r.result); t.onerror = () => no(t.error); }); };
+  const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  async function mBuf() { try { const r = await fetch('x/m', { cache: 'no-store' }); if (r.ok) return r.arrayBuffer(); } catch (e) { } const c = await caches.match(new URL('x/m', location).pathname); return c && c.arrayBuffer(); }
+  async function test(key) { const b = new Uint8Array(await mBuf()); await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, key, b.slice(12)); return true; }
+  let reg = null;
+  if ('serviceWorker' in navigator) { reg = await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready; }
+  else { $('err').textContent = 'This browser cannot open locked pages. Use Safari or Chrome.'; }
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+
+  function cache(what) {
+    return new Promise(ok => {
+      const sw = navigator.serviceWorker.controller || (reg && reg.active); if (!sw) return ok();
+      const ch = new MessageChannel(); $('prog').hidden = false;
+      ch.port1.onmessage = e => { const { n, of } = e.data; $('pb').style.width = (100 * n / of) + '%'; $('pt').textContent = `Saving for offline: ${n} of ${of}`; if (n >= of) { $('pt').textContent = 'Saved for offline.'; ok(); } };
+      sw.postMessage(what, [ch.port2]); setTimeout(ok, what === 'all' ? 36e5 : 20000);
+    });
+  }
+  const enter = () => { location.href = 'v/' + next; };
+
+  const saved = await kv('readonly', s => s.get('key')).catch(() => null);
+  let ok = false;
+  if (saved) { try { ok = await test(saved); } catch (e) { ok = false; await kv('readwrite', s => s.delete('key')); } }
+  if (ok && !q.has('locked') && !q.has('menu')) return enter();
+  if (ok) $('open').hidden = false; else $('f').hidden = false, $('pc').focus();
+
+  $('f').addEventListener('submit', async e => {
+    e.preventDefault(); $('err').textContent = ''; $('go').disabled = true; $('go').textContent = 'Checking…';
+    try {
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode($('pc').value.trim().toLowerCase()), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(meta.salt), iterations: meta.iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      await test(key);
+      await kv('readwrite', s => s.put(key, 'key'));
+      $('go').textContent = 'Unlocked'; await cache('precache'); enter();
+    } catch (x) { $('err').textContent = 'That passcode did not work. Try again.'; $('go').disabled = false; $('go').textContent = 'Unlock'; $('pc').select(); }
+  });
+  $('enter').onclick = enter;
+  $('all').onclick = () => cache('all');
+  $('lock').onclick = async () => { await kv('readwrite', s => s.delete('key')); for (const k of await caches.keys()) if (k.startsWith('blobs')) await caches.delete(k); location.replace(location.pathname); };
+})();
+</script>
+</body>
+</html>
